@@ -3,9 +3,11 @@ package th.ac.cdti.rottenpotatoes.domain;
 import java.time.LocalDate;
 import java.util.Objects;
 
+/** A catalog entry with a title, rating, description, and release date. */
 public record Movie(
     String title, Rating rating, String description, LocalDate releaseDate)
     implements Comparable<Movie> {
+  /** Validates the entry and normalizes its title and description. */
   public Movie {
     Objects.requireNonNull(title, "title");
     Objects.requireNonNull(rating, "rating");

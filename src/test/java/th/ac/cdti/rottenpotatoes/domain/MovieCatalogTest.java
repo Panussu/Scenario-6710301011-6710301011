@@ -24,7 +24,8 @@ class MovieCatalogTest {
   @Test
   void titlesSortedIgnoresCase() {
     assertThat(catalog.titlesSorted())
-        .containsExactly("Aladdin", "Chocolat", "The Help", "The Terminator", "When Harry Met Sally");
+        .containsExactly(
+            "Aladdin", "Chocolat", "The Help", "The Terminator", "When Harry Met Sally");
   }
 
   @Test
