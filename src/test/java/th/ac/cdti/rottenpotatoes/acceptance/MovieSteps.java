@@ -12,7 +12,7 @@ import th.ac.cdti.rottenpotatoes.domain.Movie;
 import th.ac.cdti.rottenpotatoes.domain.MovieCatalog;
 import th.ac.cdti.rottenpotatoes.domain.Rating;
 
-/** Step definitions for movie_filter.feature, run directly against the plain-Java domain. */
+/** Step definitions for the movie features, run directly against the plain-Java domain. */
 public class MovieSteps {
 
   private final List<Movie> movies = new ArrayList<>();
@@ -24,12 +24,32 @@ public class MovieSteps {
     movies.add(new Movie(title, Rating.fromLabel(label), "", LocalDate.of(year, 1, 1)));
   }
 
+  /** Starts with no movies for the empty-catalog scenario. */
+  @Given("the catalog is empty")
+  public void theCatalogIsEmpty() {
+    movies.clear();
+  }
+
   /** Keeps only the titles, because the Then steps compare titles. */
   @When("I filter movies by rating {string}")
   public void filterMoviesByRating(String label) {
     shown = new MovieCatalog(movies).byRating(Rating.fromLabel(label)).stream()
         .map(Movie::title)
         .toList();
+  }
+
+  /** Sorts every movie by release date and keeps the display titles. */
+  @When("I sort movies newest first")
+  public void sortMoviesNewestFirst() {
+    shown = new MovieCatalog(movies).newestFirst(movies.size()).stream()
+        .map(Movie::title)
+        .toList();
+  }
+
+  /** Uses the catalog's alphabetical title order. */
+  @When("I sort movies alphabetically")
+  public void sortMoviesAlphabetically() {
+    shown = new MovieCatalog(movies).titlesSorted();
   }
 
   /** Checks for a movie that matches the selected rating. */
@@ -42,6 +62,12 @@ public class MovieSteps {
   @Then("I should not see {string}")
   public void shouldNotSee(String title) {
     assertThat(shown).doesNotContain(title);
+  }
+
+  /** Compares the full list of titles in the expected order. */
+  @Then("I should see the titles {string} in that order")
+  public void shouldSeeTheTitlesInThatOrder(String titles) {
+    assertThat(shown).containsExactly(titles.split(", "));
   }
 
   /** Checks the result when no movie matches the rating. */
